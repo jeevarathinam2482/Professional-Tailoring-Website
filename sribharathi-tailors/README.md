@@ -27,13 +27,21 @@ This repository is based on the Sri Bharathi Tailors website and can be reused a
 - SEO title, description, Open Graph tags, and canonical URLs
 - Ready structure for custom business branding
 
-## Technology
+## Languages and Technologies
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Node.js
-- Express
+- **HTML5** — page structure and content
+- **CSS3** — styling and responsive layouts
+- **JavaScript** — client-side interactions
+- **Node.js** — server runtime
+- **Express.js** — web server and enquiry API
+
+### Enquiry Form
+
+The website includes an enquiry form connected to an Express API endpoint. Submissions are validated and stored in a local JSON file. The project also includes a simple request limit and an admin-key-protected endpoint for viewing enquiries.
+
+### Fonts and Analytics
+
+The live website loads fonts from Google Fonts and includes Google Tag Manager. These are external services used by the website; they are not programming languages or frameworks.
 
 ## Project Structure
 
@@ -102,11 +110,9 @@ Add gallery images inside `public/images/gallery/` and register them in `public/
 
 Update the Google Maps destination in `public/contact.html` to use the new shop address.
 
-## Enquiry Form
+## Enquiry Data
 
-The enquiry form sends submissions to `POST /api/enquiry`.
-
-Saved enquiries are stored locally in:
+The enquiry form sends submissions to `POST /api/enquiry`. Saved enquiries are stored locally in:
 
 ```text
 data/enquiries.json
