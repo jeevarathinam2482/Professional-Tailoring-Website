@@ -1,24 +1,166 @@
-# Sri Bharathi Tailors website
+# Tailor Website Template
 
-Recreated static frontend plus a small Node/Express backend for the enquiry form.
+A complete, responsive website template for a tailor shop or boutique. It includes ready-made pages for services, gallery, reviews, company information, and enquiries.
 
-## Run in VS Code
-1. Install Node.js 18 or newer.
-2. Open this folder in VS Code, then open the terminal.
-3. `npm install`
-4. `npm run dev` (or `npm start`), then visit http://localhost:3000
+**Official live website:** [https://sribharathitailors.com](https://sribharathitailors.com)
 
-## Structure
-- `public/` - the six pages, `css/styles.css`, `js/main.js` (menu and form), `js/gallery.js` (photo list)
-- `server.js` - serves `public/` and handles `POST /api/enquiry`
-- `data/enquiries.json` - created automatically when the first enquiry arrives
+This repository is based on the Sri Bharathi Tailors website and can be reused as a template for other tailoring businesses.
 
-## Read enquiries
-Start with `ADMIN_KEY=yourSecret npm start` (PowerShell: `$env:ADMIN_KEY="yourSecret"; npm start`), then
-`curl -H "x-admin-key: yourSecret" http://localhost:3000/api/enquiries`
+## Pages
 
-## Before going live
-- Images (logo, hero) load from the old GHL file host. Download them and place them in `public/images/`, then update the paths in the HTML, or they may stop loading.
-- Add real design photos to `public/images/gallery/` and list them in `public/js/gallery.js`.
-- Deploy to any Node host (Render, Railway, a VPS). Static-only hosting will not run the enquiry backend.
-- This is a recreation from the live site's public text. Services, About and Contact pages are built from the home page content, so edit the wording and add prices where you want.
+- Home
+- Tailoring Services
+- Gallery
+- About Us
+- Customer Reviews
+- Contact and Directions
+
+## Features
+
+- Responsive desktop and mobile design
+- Six complete HTML pages
+- Mobile navigation
+- Gallery page
+- Enquiry form with server-side storage
+- Basic enquiry rate limiting
+- Google Maps integration
+- SEO title, description, Open Graph tags, and canonical URLs
+- Ready structure for custom business branding
+
+## Technology
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Node.js
+- Express
+
+## Project Structure
+
+```text
+sri-bharathi-tailors/
+|-- public/
+|   |-- css/
+|   |   `-- styles.css
+|   |-- js/
+|   |   |-- main.js
+|   |   `-- gallery.js
+|   |-- images/
+|   |   `-- gallery/
+|   |-- index.html
+|   |-- services.html
+|   |-- gallery.html
+|   |-- about.html
+|   |-- reviews.html
+|   `-- contact.html
+|-- data/
+|-- server.js
+|-- package.json
+|-- package-lock.json
+|-- .env.example
+|-- .gitignore
+`-- README.md
+```
+
+## Local Setup
+
+### Requirements
+
+- Node.js 18 or newer
+- npm
+
+### Run the website
+
+```powershell
+npm install
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+For automatic server restarts during development:
+
+```powershell
+npm run dev
+```
+
+## Customize the Template
+
+Update the business information and content in:
+
+- `public/index.html`
+- `public/services.html`
+- `public/gallery.html`
+- `public/about.html`
+- `public/reviews.html`
+- `public/contact.html`
+- `public/css/styles.css`
+
+Replace the hosted logo and banner images by adding local files inside `public/images/`, then update the image paths in the HTML files.
+
+Add gallery images inside `public/images/gallery/` and register them in `public/js/gallery.js`.
+
+Update the Google Maps destination in `public/contact.html` to use the new shop address.
+
+## Enquiry Form
+
+The enquiry form sends submissions to `POST /api/enquiry`.
+
+Saved enquiries are stored locally in:
+
+```text
+data/enquiries.json
+```
+
+This file is created automatically after the first submission and is intentionally excluded from Git.
+
+## Protected Enquiry Viewer
+
+Set an administration key before starting the server:
+
+```powershell
+$env:ADMIN_KEY="replace-with-a-secret-key"
+npm start
+```
+
+View saved enquiries:
+
+```powershell
+Invoke-RestMethod `
+  -Uri "http://localhost:3000/api/enquiries" `
+  -Headers @{ "x-admin-key" = "replace-with-a-secret-key" }
+```
+
+Do not commit the `ADMIN_KEY` or a real `.env` file.
+
+## Deployment
+
+The project can be deployed to any Node.js hosting platform, including Render, Railway, or a VPS.
+
+Before deployment:
+
+1. Add the final business name and location.
+2. Replace external demo images with original optimized images.
+3. Add real gallery photos.
+4. Update the domain in canonical URLs.
+5. Set `PORT` and `ADMIN_KEY` in the hosting environment.
+6. Configure persistent storage if enquiry data must remain available across deployments.
+
+## Git and GitHub
+
+Initialize and publish the project:
+
+```powershell
+git init
+git add .
+git commit -m "Initial tailor website template"
+git branch -M main
+git remote add origin <YOUR-GITHUB-REPOSITORY-URL>
+git push -u origin main
+```
+
+`node_modules/`, `.env`, and stored enquiry data are excluded by `.gitignore`.
+
+## License
+
+This template is provided for website customization and reuse. Replace brand names, logos, photographs, reviews, maps, and business details before publishing a different business website.
